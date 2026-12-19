@@ -8,13 +8,14 @@
 
 app-id: io.github.friesi23.mhabit
 runtime: org.freedesktop.Sdk
-runtime-version: '25.08'
+runtime-version: '26.08'
 sdk: org.freedesktop.Sdk
 sdk-extensions:
-  - org.freedesktop.Sdk.Extension.llvm21
+  - org.freedesktop.Sdk.Extension.llvm22
 command: mhabit
 separate-locales: false
 finish-args:
+  - --env=FONTCONFIG_FILE=/app/etc/fonts/fontconfig-mhabit.conf
   - --share=network
   - --share=ipc
   - --device=dri
@@ -50,6 +51,13 @@ modules:
         url: https://cdn.jsdelivr.net/gh/notofonts/noto-cjk@Sans2.004/LICENSE
         sha256: 6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2
         dest-filename: NotoSansCJK.LICENSE.txt
+  - name: fontconfig-workaround
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 fontconfig-mhabit.conf /app/etc/fonts/fontconfig-mhabit.conf
+    sources:
+      - type: file
+        path: fontconfig-mhabit.conf
   - name: mhabit
     buildsystem: simple
     build-options:
@@ -60,8 +68,8 @@ modules:
         aarch64:
           env:
             BUNDLE_PATH: build/linux/arm64/release/bundle
-      append-path: /usr/lib/sdk/llvm21/bin:/var/lib/flutter/bin
-      prepend-ld-library-path: /usr/lib/sdk/llvm21/lib
+      append-path: /usr/lib/sdk/llvm22/bin:/var/lib/flutter/bin
+      prepend-ld-library-path: /usr/lib/sdk/llvm22/lib
       env:
         PUB_CACHE: /run/build/mhabit/.pub-cache
     build-commands:
@@ -74,12 +82,12 @@ modules:
     sources:
       - type: git
         url: https://github.com/FriesI23/mhabit.git
-        tag: v1.27.20+209
-        commit: 04e078a5af72ee11e7b321cd71b198591a42b43e
+        tag: v1.27.27+216
+        commit: 4fa1ec3bd5cf8bd9a6f9363fc72fea1d2543754b
         disable-submodules: true
       - type: file
         path: scripts/install-linux-bundle.sh
         dest: flatpak
       - generated/sources/pubspec.json
     modules:
-      - generated/modules/flutter-sdk-3.44.9.json
+      - generated/modules/flutter-sdk-3.47.9.json
